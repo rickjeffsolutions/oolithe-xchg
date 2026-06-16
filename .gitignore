@@ -1,0 +1,99 @@
+# oolithe-xchg .gitignore
+# last updated properly: sometime in feb? maybe march. doesn't matter.
+# TODO: ask Renata to double-check the Crown Estate section, she set those creds up
+
+# --- build stuff ---
+dist/
+build/
+out/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+
+# node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# --- secrets (PLEASE FOR THE LOVE OF GOD) ---
+.env
+.env.*
+!.env.example
+secrets.json
+secrets.local.json
+config.local.*
+credentials.json
+# Fatima committed credentials.json once in august, never again
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Crown Estate API credential caches — do NOT push these, JIRA-3341
+.crown_estate/
+crown_creds_cache/
+.ce_session
+ce_auth_token*
+crown_estate_session*.json
+# эти файлы нельзя коммитить, серьёзно
+
+# EIS draft directories (local only, not ready for anyone's eyes)
+eis_drafts/
+eis_local/
+.eis_working/
+eis_sandbox/
+scratch_eis*/
+# mine is called eis_scratch_v2_REAL_USE_THIS, yours will be different
+
+# --- IDE / editor garbage ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+.settings/
+
+# coverage / test artifacts
+coverage/
+.coverage
+htmlcov/
+*.lcov
+junit*.xml
+test-results/
+
+# logs
+logs/
+*.log
+*.log.*
+
+# temp / scratch
+tmp/
+temp/
+scratch/
+*.tmp
+# 임시 파일들 여기 다 들어옴
+
+# terraform (if we ever actually deploy this thing, CR-1190)
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+!example.tfvars
+
+# misc stuff I keep accidentally adding
+*.bak
+*.orig
+.benchmarks/
+perf_results/
